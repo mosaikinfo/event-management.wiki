@@ -24,3 +24,8 @@ Invoke-Sqlcmd -Query "insert into [dbo].[Clients] values (`$(clientId), `$(clien
 
 Write-Host "Client ID: $clientId`nClient Secret: $clientSecret"
 ```
+
+You can then use the script [get-access-token.ps1](https://gist.githubusercontent.com/doeringp/20c6508cd088aaa86ffab4f7e9640380/raw/e5013793c2a3175a84e66ade92b1ba7bf730770f/get-access-token.ps1) to get an access token from your Event Management instance via OAuth:
+```
+get-access-token.ps1 -OpenIdAuthority "https://<your-instance-url>" -ClientId $clientId -ClientSecret $clientSecret -Scopes "eventmanagement:admin"
+```
