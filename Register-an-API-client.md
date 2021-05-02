@@ -32,5 +32,5 @@ get-access-token.ps1 -OpenIdAuthority "https://<your-instance-url>" -ClientId $c
 
 Then you can call the API using the access token:
 ```powershell
-curl -H "Authorization: Bearer <your-access-token>" https://<your-instance-url>/api/events
+curl -H "Authorization: Bearer <your-access-token>" "https://<your-instance-url>/api/events"
 ```
