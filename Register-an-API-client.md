@@ -6,7 +6,7 @@ It returns a **client id** and **client secret** that you can use for OAuth to c
 # https://docs.microsoft.com/de-de/sql/powershell/download-sql-server-ps-module
 Install-Module -Name SqlServer
 
-$connectionString = "Server=127.0.0.1;Database=EventManagement;User=<user>;Password=<password>"
+$connectionString = "Server=<sqlserver-instance>;Database=EventManagement;User=<user>;Password=<password>"
 $clientName = "<your-client-name>"
 $clientId = [System.Guid]::NewGuid().ToString()
 $clientSecret = [System.Guid]::NewGuid().ToString("N")
