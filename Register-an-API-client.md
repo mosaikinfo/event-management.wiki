@@ -26,6 +26,11 @@ Write-Host "Client ID: $clientId`nClient Secret: $clientSecret"
 ```
 
 You can then use the script [get-access-token.ps1](https://gist.github.com/doeringp/20c6508cd088aaa86ffab4f7e9640380) to get an access token from your Event Management instance via OAuth:
-```
+```powershell
 get-access-token.ps1 -OpenIdAuthority "https://<your-instance-url>" -ClientId $clientId -ClientSecret $clientSecret -Scopes "eventmanagement:admin"
+```
+
+Then you can call the API using the access token:
+```powershell
+curl -H "Authorization: Bearer <your-access-token>" https://<your-instance-url>/api/events
 ```
